@@ -1,0 +1,84 @@
+kind: service
+name: hyperfleet-api
+archetype: rest-crud
+language: go
+base_path: /api/hyperfleet/v1
+error_type_base: https://api.hyperfleet.io/errors/
+
+entities:
+  - name: Cluster
+    fields:
+      - { name: name, type: string, unique: true, min_length: 3, max_length: 53, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" }
+      - { name: spec, type: jsonb }
+      - { name: labels, type: jsonb, optional: true }
+      - { name: status, type: jsonb, computed: true, filled_by: status-aggregator }
+      - { name: generation, type: int32, default: 1 }
+      - { name: created_by, type: string }
+      - { name: updated_by, type: string }
+      - { name: created_time, type: timestamp }
+      - { name: updated_time, type: timestamp }
+
+  - name: NodePool
+    fields:
+      - { name: name, type: string, min_length: 3, max_length: 15, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" }
+      - { name: spec, type: jsonb }
+      - { name: labels, type: jsonb, optional: true }
+      - { name: status, type: jsonb, computed: true, filled_by: status-aggregator }
+      - { name: generation, type: int32, default: 1 }
+      - { name: cluster_id, type: ref, to: Cluster }
+      - { name: created_by, type: string }
+      - { name: updated_by, type: string }
+      - { name: created_time, type: timestamp }
+      - { name: updated_time, type: timestamp }
+
+  - name: AdapterStatus
+    fields:
+      - { name: resource_type, type: string }
+      - { name: resource_id, type: string }
+      - { name: adapter, type: string }
+      - { name: conditions, type: jsonb }
+      - { name: observed_generation, type: int32 }
+      - { name: data, type: jsonb, optional: true }
+      - { name: metadata, type: jsonb, optional: true }
+      - { name: created_time, type: timestamp }
+      - { name: last_report_time, type: timestamp }
+
+overrides:
+  auth-provider: rh-sso-auth
+
+collections:
+  clusters:
+    entity: Cluster
+    operations: [create, read, list, patch]
+    patchable: [spec, labels]
+
+  cluster-nodepools:
+    entity: NodePool
+    scope: { cluster_id: Cluster }
+    operations: [create, read, list]
+
+  all-nodepools:
+    entity: NodePool
+    operations: [list]
+
+  cluster-statuses:
+    entity: AdapterStatus
+    scope: { resource_id: Cluster }
+    implicit: { resource_type: "Cluster" }
+    operations: [list, upsert]
+    upsert_key: [resource_type, resource_id, adapter]
+
+  nodepool-statuses:
+    entity: AdapterStatus
+    scope: { resource_id: NodePool }
+    implicit: { resource_type: "NodePool" }
+    operations: [list, upsert]
+    upsert_key: [resource_type, resource_id, adapter]
+
+slots:
+  - slot: after_upsert
+    collection: cluster-statuses
+    chain: [status-aggregator]
+  - slot: after_upsert
+    collection: nodepool-statuses
+    chain: [status-aggregator]

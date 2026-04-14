@@ -1,0 +1,134 @@
+last_applied:
+    service_hash: a3a35d977de4acfce2aab4692275edb20a57a92943167fda287e683b18e75719
+    registry_sha: env-override
+    components:
+        health-check:
+            version: 0.1.0
+            sha: env-override
+        otel-tracing:
+            version: 0.1.0
+            sha: env-override
+        postgres-adapter:
+            version: 2.0.0
+            sha: env-override
+        rest-api:
+            version: 3.0.0
+            sha: env-override
+        rh-sso-auth:
+            version: 1.0.0
+            sha: env-override
+        tsl-search:
+            version: 1.0.0
+            sha: env-override
+    entities:
+        AdapterStatus:
+            - name: resource_type
+              type: string
+              hash: 6696b939120a50f63a4d95b66ddc239939ecfbb604972ed4716c66281886810c
+            - name: resource_id
+              type: string
+              hash: c95147a680b0fd62e6412a92958325fdb58a1be682cfad6c29bf5cc209392a99
+            - name: adapter
+              type: string
+              hash: accaf15e12d2edbcec363144da813532260b2f83011850851c926437d722f2cc
+            - name: conditions
+              type: jsonb
+              hash: d81122ee4c5b178d411271a7b4490535dd17ea51448e5f6e12c7ee18eb77956d
+            - name: observed_generation
+              type: int32
+              hash: 804a4a7c3cb47fbed2658d4ffe87a43b5f7efb6facfc1aef18b98355c7675b66
+            - name: data
+              type: jsonb
+              hash: a3a5ae55f39c5f08289f4989e097d677ecf3ec80a81e0715773720394e104070
+            - name: metadata
+              type: jsonb
+              hash: 7010470968f065336b064ccdff88745bce15c1ba5deaf386e3c39d08ec627970
+            - name: created_time
+              type: timestamp
+              hash: 85b2b7a247e94d1a3788d4d5fa72d9475478f21aa3ebe0641a975e699c8baa7b
+            - name: last_report_time
+              type: timestamp
+              hash: 94098af7463af4ec51423a9a8bcbcba1b7369c9f9eea019607891b96f88fe55d
+        Cluster:
+            - name: name
+              type: string
+              hash: e62405c4115bc16ba048c12cf2aa8286a070535d51f726e7fd15b55cdfee94d5
+            - name: spec
+              type: jsonb
+              hash: d18d57d61ba55c645db6a3f2a6cbccd72bf62a1526b49b2ffcde20e2fe7d4691
+            - name: labels
+              type: jsonb
+              hash: 455ec326ed6eca4bdb9f116bcd55fee6022bfa95748475859ce612abb5e875ab
+            - name: status
+              type: jsonb
+              hash: f3afbaa425cb78d3c625fc1d03d4ffc545f0a6c66a04fd21c93a4338827eed21
+            - name: generation
+              type: int32
+              hash: 9674955c96b76d0c5025453c53bb8c8847b031159d91f8b20e2bb8602b1d2753
+            - name: created_by
+              type: string
+              hash: 486bb28234cca0cface4949c2fdb6ec36c98f5ffcd8ed49b30d664d8a53d2c87
+            - name: updated_by
+              type: string
+              hash: eae9b2e36dff4f0fc237e515b8651c4166838f14b9fb8f89b8dbf8fd7d732216
+            - name: created_time
+              type: timestamp
+              hash: 85b2b7a247e94d1a3788d4d5fa72d9475478f21aa3ebe0641a975e699c8baa7b
+            - name: updated_time
+              type: timestamp
+              hash: 0822dd4653739cd3d50b6fc6277ac2e89396199ea7bec0f31c1766913788e1b3
+        NodePool:
+            - name: name
+              type: string
+              hash: 6fcf57397671c9072c7417a702aa33b8baec63b9ba6eb7a364a80b672e5f327d
+            - name: spec
+              type: jsonb
+              hash: d18d57d61ba55c645db6a3f2a6cbccd72bf62a1526b49b2ffcde20e2fe7d4691
+            - name: labels
+              type: jsonb
+              hash: 455ec326ed6eca4bdb9f116bcd55fee6022bfa95748475859ce612abb5e875ab
+            - name: status
+              type: jsonb
+              hash: f3afbaa425cb78d3c625fc1d03d4ffc545f0a6c66a04fd21c93a4338827eed21
+            - name: generation
+              type: int32
+              hash: 9674955c96b76d0c5025453c53bb8c8847b031159d91f8b20e2bb8602b1d2753
+            - name: cluster_id
+              type: ref
+              hash: e7539c429c5acaf1980f5d9854c51a530cdf0613451de86b07f0d7520440cd7c
+            - name: created_by
+              type: string
+              hash: 486bb28234cca0cface4949c2fdb6ec36c98f5ffcd8ed49b30d664d8a53d2c87
+            - name: updated_by
+              type: string
+              hash: eae9b2e36dff4f0fc237e515b8651c4166838f14b9fb8f89b8dbf8fd7d732216
+            - name: created_time
+              type: timestamp
+              hash: 85b2b7a247e94d1a3788d4d5fa72d9475478f21aa3ebe0641a975e699c8baa7b
+            - name: updated_time
+              type: timestamp
+              hash: 0822dd4653739cd3d50b6fc6277ac2e89396199ea7bec0f31c1766913788e1b3
+    files:
+        go.mod: 38db1cbfc42bf6ec931f0aca25d59161b3d6220b1b7e7a5d7111769f917abb98
+        internal/api/cors.go: 9d2b3589a6f06b05aaac95e711c60e82af3adb0ba31b1c26d2e6ef2f178f92c1
+        internal/api/errors.go: 15f64395ce12c9f1e816c50696c895f105466daf62585cffc3d9d8ad37a4d230
+        internal/api/handler_all_nodepools.go: 04735aa4f32944885be92980fe81658ceeb77ccc4159a34b0e5f12bac1bf399c
+        internal/api/handler_cluster_nodepools.go: d9f1134d47e3555ede6f326fd58e1d7037898c0719aefbd00424a49f48a5536d
+        internal/api/handler_cluster_statuses.go: 0afb325469e9a527c6c33cdaab85e698ce43fdc6e0bab0d33da1c1dd04a65e0a
+        internal/api/handler_clusters.go: 0b3472528dd64c4a1233d2a64347857a9ce995043356a1f1c0ca9e5438974cc2
+        internal/api/handler_nodepool_statuses.go: a9bf25b93f4af5965fe82c9302674cbaa7f239dddb39d49ed691d09a8e1dcc0d
+        internal/api/openapi.json: 4ca6dcbb70849922a9e247f38765a3aa865200b87ca8389defd0faee0c33411e
+        internal/api/router.go: fc9f6755b28dfbb23e27bab419612ffb067383f026bce9cf674469702114c2b9
+        internal/api/validation.go: 253e7e3b01729f58b834bec96802d022edc584d786d4691c5ddb33750de62a16
+        internal/auth/context.go: 21fa1192bdf97d1f00cb471dcb4af32963873a954a7cb21aa0ef742b568c06f2
+        internal/auth/middleware.go: 3ef10a9375c4afd35fdd1752ad364181f413970ad96b8894a42ce7582644f264
+        internal/search/field_map.go: c43355c260ff9a2ceef8d56387fd162b0a29a879dc05348030e7a52af46c2f8c
+        internal/search/search.go: 8e517214792a8e844ae687ae45d364895588893ca4c9028470599302dec55089
+        internal/storage/generic_dao.go: c578166d1b47439fb19fcdd817315f5d5b2818dd798b90734a91a12f2dab8b8c
+        internal/storage/migrate.go: 6974072ca667770458c65297c43a0cdb32d5ac917988a6ddf4ce2e5a2678775f
+        internal/storage/models.go: 7ad22eef6a2affff95b31c10aba7930c50c593a2b71127ddd3b0a04775eed55f
+        internal/storage/session_factory.go: e929bc9b643da0d29536723ed063986af2afbb89bab793daf2b00606909f05cc
+        internal/storage/store.go: 648dcb38662ae3ea2670d254b725f21f0e5a21aacfeddf37361dfd45f464e10d
+        main.go: 8e04566710007fa4979e718775bc2130b7671650c27a6b6a57cde9a3e8369625
+        slots/after_upsert.go: 72cfeff6bcb6dee6618906b6723d4d5503b2cff32c9df8f3cb6bb2875bf66136
+        slots/after_upsert_operators.go: 632c66e371b1b59d52eb017907f9a253c8852238e41605597362a665dc606086
